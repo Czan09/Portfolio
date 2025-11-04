@@ -28,7 +28,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailOutput>
   try {
     await resend.emails.send({
       from: 'Portfolio Contact Form <onboarding@resend.dev>', // 'from' address must be from a verified domain on Resend.
-      to: 'shrijanmansingh@gmail.com', // The email address where you want to receive messages.
+      to: 'czanmansingh@gmail.com', // The email address where you want to receive messages.
       subject: `New Message from ${input.name} via your Portfolio`,
       reply_to: input.email,
       html: `
