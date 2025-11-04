@@ -1,1 +1,2 @@
-// Flows will be imported for their side effects in this file.
+// This file is intentionally left blank.
+// Genkit flows can be added here for development purposes.

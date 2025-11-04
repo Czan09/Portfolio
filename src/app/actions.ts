@@ -1,6 +1,6 @@
 "use server";
 
-import { sendEmail } from "@/ai/flows/send-email-flow";
+import { sendEmail } from "@/services/email";
 import { z } from "zod";
 
 const contactSchema = z.object({
