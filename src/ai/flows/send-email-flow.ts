@@ -46,14 +46,15 @@ export const sendEmailFlow = ai.defineFlow(
   async (input) => {
     const llmResponse = await emailerPrompt({
       prompt: `Please send an email from ${input.name} <${input.email}> with the following message: ${input.message}`,
-      history: [],
     });
 
-    const toolResponse = llmResponse.toolRequest?.tool.output as SendEmailOutput;
-
-    if (!toolResponse) {
-      throw new Error('The model did not call the sendEmail tool.');
+    const toolRequest = llmResponse.toolRequest;
+    if (!toolRequest) {
+      throw new Error('The model did not request to use the sendEmail tool.');
     }
+
+    // Execute the tool requested by the model.
+    const toolResponse = await toolRequest.tool.fn(toolRequest.input);
 
     return toolResponse;
   }
