@@ -33,25 +33,20 @@ export function ContactSection() {
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    if (state.success) {
-      toast({
-        title: "Success!",
-        description: state.message,
-      });
-      formRef.current?.reset();
-    } else if (state.message && (state.errors?.name || state.errors?.email || state.errors?.message)) {
-      // Concatenate all error messages
-      const errorMessages = [
-        ...(state.errors?.name || []),
-        ...(state.errors?.email || []),
-        ...(state.errors?.message || []),
-      ].join(' ');
-
-      toast({
-        title: "Something went wrong",
-        description: errorMessages || state.message,
-        variant: "destructive",
-      });
+    if (state.message) {
+      if (state.success) {
+        toast({
+          title: "Success!",
+          description: state.message,
+        });
+        formRef.current?.reset();
+      } else {
+        toast({
+          title: "Something went wrong",
+          description: state.message,
+          variant: "destructive",
+        });
+      }
     }
   }, [state, toast]);
   

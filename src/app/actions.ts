@@ -39,13 +39,20 @@ export async function submitContactForm(
 
   try {
     const result = await sendEmail(validatedFields.data);
-    return {
-      message: result.message,
-      success: true,
-    };
+    if (result.success) {
+      return {
+        message: result.message,
+        success: true,
+      };
+    } else {
+      return {
+        message: result.message,
+        success: false,
+      };
+    }
   } catch (e: any) {
     return {
-      message: `An error occurred: ${e.message}`,
+      message: `An unexpected error occurred: ${e.message}`,
       success: false,
     };
   }
