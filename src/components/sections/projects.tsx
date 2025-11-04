@@ -5,7 +5,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Github, ExternalLink } from 'lucide-react';
-import { ImageUpload } from '@/components/image-upload';
 
 export function ProjectsSection() {
   return (
@@ -57,9 +56,6 @@ export function ProjectsSection() {
               </CardFooter>
             </Card>
           ))}
-        </div>
-        <div className="mt-12">
-            <ImageUpload />
         </div>
       </div>
     </section>
