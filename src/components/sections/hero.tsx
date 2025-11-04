@@ -13,7 +13,7 @@ export function HeroSection() {
         <div className="flex flex-col items-center space-y-6">
           {avatarImage && (
             <Image
-              src={avatarImage.imageUrl}
+              src="/images/image.png"
               alt={avatarImage.description}
               width={144}
               height={144}

@@ -21,26 +21,26 @@ export function ProjectsSection() {
         <div className="mx-auto grid gap-8 py-12 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
             <Card key={project.id} className="overflow-hidden flex flex-col transition-all duration-300 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-2">
-              <CardHeader className="p-0">
-                <Image
-                  src={project.image.imageUrl}
-                  alt={project.image.description}
-                  width={600}
-                  height={400}
-                  className="w-full h-48 object-cover"
-                  data-ai-hint={project.image.imageHint}
-                />
-              </CardHeader>
-              <div className='flex flex-col flex-1 p-6'>
-                <CardTitle className="mb-2 font-headline text-2xl">{project.title}</CardTitle>
-                <div className="flex flex-wrap gap-2 mb-4">
+              <Image
+                src={project.image.imageUrl}
+                alt={project.image.description}
+                width={600}
+                height={400}
+                className="w-full h-48 object-cover"
+                data-ai-hint={project.image.imageHint}
+              />
+              <CardHeader>
+                <CardTitle className="font-headline text-2xl">{project.title}</CardTitle>
+                <div className="flex flex-wrap gap-2 pt-2">
                   {project.techStack.map((tech) => (
                     <Badge key={tech} variant="secondary">{tech}</Badge>
                   ))}
                 </div>
-                <p className="text-sm text-foreground/80 flex-1">{project.description}</p>
-              </div>
-              <CardFooter className="p-6 pt-0 mt-auto">
+              </CardHeader>
+              <CardContent className="text-sm text-foreground/80 flex-1">
+                <p>{project.description}</p>
+              </CardContent>
+              <CardFooter>
                 <div className="flex w-full justify-start gap-4">
                   <Button asChild variant="outline">
                     <Link href={project.githubUrl} target="_blank" rel="noopener noreferrer">
