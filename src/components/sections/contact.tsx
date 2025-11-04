@@ -1,8 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
-import { useEffect, useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { submitContactForm, type FormState } from "@/app/actions";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -82,14 +81,14 @@ export function ContactSection() {
             <form ref={formRef} action={formAction} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="name">Name</Label>
-                <Input id="name" name="name" placeholder="John Doe" aria-describedby="name-error" />
+                <Input id="name" name="name" placeholder="Shrijan Man Singh" aria-describedby="name-error" />
                 <p id="name-error" aria-live="polite" className="text-sm text-destructive min-h-[1.25rem]">
                   {state.errors?.name?.[0]}
                 </p>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" name="email" type="email" placeholder="john.doe@example.com" aria-describedby="email-error" />
+                <Input id="email" name="email" type="email" placeholder="shrijan.ms@example.com" aria-describedby="email-error" />
                  <p id="email-error" aria-live="polite" className="text-sm text-destructive min-h-[1.25rem]">
                   {state.errors?.email?.[0]}
                 </p>
