@@ -1,5 +1,6 @@
 "use server";
 
+import { sendEmail } from "@/ai/flows/send-email-flow";
 import { z } from "zod";
 
 const contactSchema = z.object({
@@ -36,12 +37,16 @@ export async function submitContactForm(
     };
   }
 
-  // Here you would typically send an email, e.g., using a service like Resend or Nodemailer.
-  // For this example, we'll just log the data to the console.
-  console.log("Contact form submitted:", validatedFields.data);
-
-  return {
-    message: "Thank you for your message! I'll get back to you soon.",
-    success: true,
-  };
+  try {
+    const result = await sendEmail(validatedFields.data);
+    return {
+      message: result.message,
+      success: true,
+    };
+  } catch (e: any) {
+    return {
+      message: `An error occurred: ${e.message}`,
+      success: false,
+    };
+  }
 }
