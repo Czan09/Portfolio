@@ -19,24 +19,12 @@ type EmailOutput = {
 /**
  * Sends an email using the Resend service.
  *
- * It retrieves the API key from environment variables and sends the email
- * to a predefined address.
- *
  * @param {EmailInput} input - The email content, including name, email, and message.
+ * @param {string} apiKey - The Resend API key.
  * @returns {Promise<EmailOutput>} A promise that resolves with a success message or rejects on error.
  */
-export async function sendEmail(input: EmailInput): Promise<EmailOutput> {
-  const resendApiKey = process.env.RESEND_API_KEY;
-
-  if (!resendApiKey) {
-    console.error('RESEND_API_KEY is not set in the environment variables.');
-    return {
-      success: false,
-      message: 'Server configuration error: Email service is not configured.',
-    };
-  }
-
-  const resend = new Resend(resendApiKey);
+export async function sendEmail(input: EmailInput, apiKey: string): Promise<EmailOutput> {
+  const resend = new Resend(apiKey);
 
   try {
     const { data, error } = await resend.emails.send({

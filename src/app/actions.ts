@@ -37,8 +37,17 @@ export async function submitContactForm(
     };
   }
 
+  const resendApiKey = process.env.RESEND_API_KEY;
+
+  if (!resendApiKey) {
+    return {
+      message: 'Server configuration error: Email service is not configured.',
+      success: false,
+    };
+  }
+
   try {
-    const result = await sendEmail(validatedFields.data);
+    const result = await sendEmail(validatedFields.data, resendApiKey);
     if (result.success) {
       return {
         message: result.message,
