@@ -22,7 +22,7 @@ export const projects: Project[] = [
     id: '1',
     title: 'Restaurant Ordering System',
     description: 'A comprehensive restaurant ordering system that allows customers to browse the menu, place orders, and make payments, and for staff to manage orders.',
-    techStack: ['React.js', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Firebase'],
+    techStack: ['Vite', 'React.js', 'Sass', 'Node.js', 'PostgreSQL'],
     liveDemoUrl: '#',
     githubUrl: '#',
     image: projectImages['project-1'],
