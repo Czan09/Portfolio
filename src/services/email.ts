@@ -3,7 +3,6 @@
  */
 'use server';
 
-import 'dotenv/config';
 import { Resend } from 'resend';
 
 type EmailInput = {
