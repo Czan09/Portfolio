@@ -5,7 +5,8 @@ import {
   CssIcon, 
   FirebaseIcon, 
   GitIcon, 
-  TailwindIcon 
+  TailwindIcon,
+  FlutterIcon
 } from "@/components/icons";
 
 const skills = [
@@ -16,6 +17,7 @@ const skills = [
   { name: 'Firebase', icon: <FirebaseIcon className="h-12 w-12" /> },
   { name: 'Git', icon: <GitIcon className="h-12 w-12" /> },
   { name: 'Tailwind CSS', icon: <TailwindIcon className="h-12 w-12" /> },
+  { name: 'Flutter', icon: <FlutterIcon className="h-12 w-12" /> },
 ];
 
 export function SkillsSection() {
@@ -30,7 +32,7 @@ export function SkillsSection() {
             </p>
           </div>
         </div>
-        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-6 py-12 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-6 py-12 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8">
           {skills.map((skill) => (
             <div key={skill.name} className="group flex flex-col items-center justify-center gap-2 p-4 rounded-lg transition-all hover:bg-card">
               <div className="text-foreground/80 transition-transform duration-300 group-hover:scale-110 group-hover:text-primary">
